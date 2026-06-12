@@ -13,5 +13,5 @@ public sealed class AppSettings
 
 public sealed class ApiHostSettings
 {
-    public string Uri { get; set; } = "http://localhost:5000";
+    public string Uri { get; set; } = "http://localhost:5001";
 }
