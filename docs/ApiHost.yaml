@@ -1,0 +1,56 @@
+openapi: 3.0.3
+info:
+  title: ApiHost
+  version: 1.0.0
+servers:
+  - url: http://localhost:5000
+paths:
+  /health:
+    get:
+      operationId: GetHealth
+      summary: Returns the health status of the service.
+      responses:
+        '200':
+          description: The service is healthy.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthStatus'
+  /info:
+    get:
+      operationId: GetInfo
+      summary: Returns information about the service derived from app settings.
+      responses:
+        '200':
+          description: The service information.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ServiceInfo'
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          example: Healthy
+    ServiceInfo:
+      type: object
+      required:
+        - applicationName
+        - environment
+        - workerCount
+      properties:
+        applicationName:
+          type: string
+          example: TestApp
+        environment:
+          type: string
+          example: Production
+        workerCount:
+          type: integer
+          format: int32
+          example: 4
